@@ -1,0 +1,2729 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="ExamScope - AI-powered question paper and syllabus analysis platform.">
+
+    <meta name="theme-color"
+          content="#0b1020">
+
+    <title>ExamScope | Intelligent Exam Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="brand">
+
+                <div class="brand-icon">
+
+                    <svg viewBox="0 0 40 40"
+                         fill="none"
+                         aria-hidden="true">
+
+                        <rect x="5" y="5"
+                              width="30" height="30"
+                              rx="9"
+                              stroke="currentColor"
+                              stroke-width="2"/>
+
+                        <path d="M12 27V20M20 27V13M28 27V17"
+                              stroke="currentColor"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="brand-text">
+
+                    <span class="brand-name">ExamScope<span>.</span></span>
+
+                    <span class="brand-caption">
+                        INTELLIGENT EXAM ANALYTICS
+                    </span>
+
+                </div>
+
+            </a>
+
+            <nav class="nav-links"
+                 aria-label="Main navigation">
+
+                <a href="#workspace">Workspace</a>
+
+                {% if summary %}
+                <a href="#dashboard">Dashboard</a>
+                {% endif %}
+
+                <a href="#about">About</a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    AI Engine
+                </span>
+
+                <button type="button"
+                        id="themeToggle"
+                        class="icon-button theme-toggle"
+                        aria-label="Switch colour theme"
+                        title="Switch colour theme">
+
+                    <svg class="sun-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round">
+
+                        <circle cx="12" cy="12" r="4"/>
+
+                        <path d="M12 2v2M12 20v2
+                                 M2 12h2M20 12h2
+                                 M4.9 4.9l1.4 1.4
+                                 M17.7 17.7l1.4 1.4
+                                 M4.9 19.1l1.4-1.4
+                                 M17.7 6.3l1.4-1.4"/>
+
+                    </svg>
+
+                    <svg class="moon-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round">
+
+                        <path d="M21 13.3A9 9 0 0 1
+                                 10.7 3 9 9 0 1 0 21 13.3Z"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+
+    <main class="main-container">
+
+        <!-- HERO -->
+
+        <section class="hero reveal"><div class="hero-copy">
+
+            <div class="hero-glow"></div>
+
+            <div class="eyebrow">
+
+                <span class="eyebrow-dot"></span>
+
+                AI-POWERED ACADEMIC INTELLIGENCE
+
+            </div>
+
+            <h1>
+
+                Study smarter.
+
+                <br>
+
+                <span class="gradient-text">
+                    Prepare with precision.
+                </span>
+
+            </h1>
+
+            <p class="hero-description">
+
+                Transform previous question papers and syllabus
+                documents into meaningful insights. Discover
+                recurring questions, understand syllabus coverage,
+                and focus your preparation where it matters.
+
+            </p>
+
+            <div class="hero-features">
+
+                <button type="button" class="feature-trigger" data-feature="semantic" aria-haspopup="dialog">✦ Semantic Analysis</button>
+
+                <button type="button" class="feature-trigger" data-feature="ocr" aria-haspopup="dialog">✦ Intelligent OCR</button>
+
+                <button type="button" class="feature-trigger" data-feature="mapping" aria-haspopup="dialog">✦ Syllabus Mapping</button>
+
+            </div>
+
+        </div>
+<div class="immersive-visual">
+
+    
+<canvas id="liquidCoreCanvas"
+        class="liquid-core-canvas"
+        aria-hidden="true">
+</canvas>
+
+<div class="liquid-scene-caption">
+    
+<button type="button"
+        id="atlasLiveTrigger"
+        class="atlas-live-trigger"
+        aria-label="Release interactive bubbles"
+        title="A little surprise">
+    <span class="liquid-live-dot"></span>
+</button>
+
+    EXAMSCOPE KNOWLEDGE ATLAS
+</div>
+
+<div class="scene-light"></div>
+
+
+    <div class="immersive-scene" aria-hidden="true">
+
+        <div class="scene-floor"></div>
+
+        <div class="energy-ring ring-one"></div>
+        <div class="energy-ring ring-two"></div>
+        <div class="energy-ring ring-three"></div>
+
+        <div class="intelligence-core">
+
+            <div class="core-reflection"></div>
+
+            <svg viewBox="0 0 100 100" fill="none">
+
+                <rect x="12" y="12"
+                      width="76" height="76"
+                      rx="23"
+                      stroke="currentColor"
+                      stroke-width="1.8"/>
+
+                <path d="M30 68V49
+                         M50 68V29
+                         M70 68V40"
+                      stroke="currentColor"
+                      stroke-width="7"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+        </div>
+
+        <div class="floating-panel floating-semantic">
+
+            <span class="floating-icon">&#10022;</span>
+
+            <div>
+                <strong>Semantic AI</strong>
+                <small>Meaning beyond words</small>
+            </div>
+
+        </div>
+
+        <div class="floating-panel floating-ocr">
+
+            <span class="floating-icon">&#9636;</span>
+
+            <div>
+                <strong>Intelligent OCR</strong>
+                <small>Documents to insights</small>
+            </div>
+
+        </div>
+
+        <div class="floating-panel floating-mapping">
+
+            <div class="visual-chart">
+                <i></i><i></i><i></i><i></i><i></i>
+            </div>
+
+            <div>
+                <strong>Smart Mapping</strong>
+                <small>Academic intelligence</small>
+            </div>
+
+        </div>
+
+        <div class="scene-particle particle-one"></div>
+        <div class="scene-particle particle-two"></div>
+        <div class="scene-particle particle-three"></div>
+
+    </div>
+
+</div>
+</section>
+
+
+        <!-- ==================== WORKSPACE ==================== -->
+
+        <section id="workspace"
+                 class="workspace-section reveal">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-kicker">
+                        01 / WORKSPACE
+                    </span>
+
+                    <h2>Start your analysis</h2>
+
+                    <p>
+                        Upload your academic documents
+                        to discover actionable insights.
+                    </p>
+
+                </div>
+
+                <span class="section-label">
+                    PDF DOCUMENTS
+                </span>
+
+            </div>
+
+
+            {% if error %}
+
+            <div class="alert alert-error"
+                 role="alert">
+
+                <div class="alert-icon">!</div>
+
+                <div>
+
+                    <strong>Analysis could not be completed</strong>
+
+                    <p>{{ error }}</p>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="workspace-card">
+
+                <form id="analysisForm"
+                      action="{{ url_for('analyze') }}"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="form-group">
+
+                        <label for="subjectName">
+
+                            <span class="field-number">01</span>
+
+                            Subject name
+
+                            <span class="required-mark">*</span>
+
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7">
+
+                                <circle cx="11" cy="11" r="7"/>
+
+                                <path d="m16 16 5 5"/>
+
+                            </svg>
+
+                            <input type="text"
+                                   id="subjectName"
+                                   name="subject_name"
+                                   placeholder="e.g. Compiler Design"
+                                   maxlength="150"
+                                   value="{{ subject_name | default('') }}"
+                                   autocomplete="off"
+                                   required>
+
+                        </div>
+
+                        <span class="field-hint">
+
+                            Subject names are case-insensitive.
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="upload-grid">
+
+
+                        <!-- SYLLABUS UPLOAD -->
+
+                        <div class="form-group upload-group">
+
+                            <label for="syllabusInput">
+
+                                <span class="field-number">02</span>
+
+                                Syllabus document
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="drop-zone"
+                                 id="syllabusDropZone"
+                                 tabindex="0"
+                                 role="button"
+                                 aria-label="Upload syllabus PDF">
+
+                                <input type="file"
+                                       id="syllabusInput"
+                                       name="syllabus"
+                                       accept=".pdf,application/pdf"
+                                       class="file-input"
+                                       required>
+
+                                <div class="upload-icon syllabus-icon">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.6">
+
+                                        <path d="M6 3h9l4 4v14H6z"/>
+
+                                        <path d="M14 3v5h5
+                                                 M9 12h7
+                                                 M9 16h7"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <h3>Upload syllabus</h3>
+
+                                <p>
+
+                                    Drag and drop your PDF here
+
+                                </p>
+
+                                <span class="browse-button">
+
+                                    Browse files
+
+                                </span>
+
+                                <span class="upload-limit">
+
+                                    One PDF · Up to 30 MB
+
+                                </span>
+
+                            </div>
+
+                            <div id="syllabusFileList"
+                                 class="file-list"
+                                 aria-live="polite">
+
+                            </div>
+
+                            <span class="field-hint">
+
+                                Complete university syllabus
+                                or individual subject syllabus.
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- QUESTION PAPER UPLOAD -->
+
+                        <div class="form-group upload-group">
+
+                            <label for="questionInput">
+
+                                <span class="field-number">03</span>
+
+                                Previous question papers
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="drop-zone"
+                                 id="questionDropZone"
+                                 tabindex="0"
+                                 role="button"
+                                 aria-label="Upload question paper PDFs">
+
+                                <input type="file"
+                                       id="questionInput"
+                                       name="question_papers"
+                                       accept=".pdf,application/pdf"
+                                       class="file-input"
+                                       multiple
+                                       required>
+
+                                <div class="upload-icon paper-icon">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.6">
+
+                                        <rect x="7" y="3"
+                                              width="13" height="15"
+                                              rx="2"/>
+
+                                        <path d="M4 7v12a2 2
+                                                 0 0 0 2 2h10
+                                                 M10 8h7
+                                                 M10 12h7"/>
+
+                                    </svg>
+
+                                </div>
+
+                                <h3>Upload question papers</h3>
+
+                                <p>
+
+                                    Drag and drop one or more PDFs
+
+                                </p>
+
+                                <span class="browse-button">
+
+                                    Browse files
+
+                                </span>
+
+                                <span class="upload-limit">
+
+                                    Up to 20 PDFs · 30 MB each
+
+                                </span>
+
+                            </div>
+
+                            <div id="questionFileList"
+                                 class="file-list"
+                                 aria-live="polite">
+
+                            </div>
+
+                            <span class="field-hint">
+
+                                Multiple sets inside one PDF
+                                are automatically detected.
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- UPLOAD STATUS -->
+
+                    <div id="uploadError"
+                         class="upload-error"
+                         role="alert"
+                         hidden>
+
+                    </div>
+
+                    <div class="upload-summary">
+
+                        <span id="fileCount">
+                            0 files selected
+                        </span>
+
+                        <span id="totalFileSize">
+                            0 MB / 60 MB
+                        </span>
+
+                    </div>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                id="analyzeButton"
+                                class="primary-button">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <path d="m12 3 2.5 6.5
+                                         L21 12l-6.5 2.5L12 21
+                                         l-2.5-6.5L3 12
+                                         l6.5-2.5z"/>
+
+                            </svg>
+
+                            <span>Analyze documents</span>
+
+                            <span class="button-arrow">→</span>
+
+                        </button>
+
+                        <button type="button"
+                                id="resetButton"
+                                class="secondary-button">
+
+                            Clear files
+
+                        </button>
+
+                    </div>
+
+                    <div class="privacy-note">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6">
+
+                            <rect x="5" y="10"
+                                  width="14" height="11"
+                                  rx="2"/>
+
+                            <path d="M8 10V7a4 4
+                                     0 0 1 8 0v3"/>
+
+                        </svg>
+
+                        Documents are processed without
+                        a permanent upload database.
+                        Temporary extraction results may
+                        be cached in server memory.
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== RESULTS DASHBOARD ==================== -->
+
+        {% if summary %}
+
+        {% set mapping = syllabus_analysis %}
+
+        <section id="dashboard"
+                 class="dashboard-section reveal">
+
+            <div class="section-heading dashboard-heading">
+
+                <div>
+
+                    <span class="section-kicker">
+                        02 / ANALYSIS DASHBOARD
+                    </span>
+
+                    <h2>{{ subject_name | title }}</h2>
+
+                    <p>
+                        Academic insights from your uploaded documents.
+                    </p>
+
+                </div>
+
+                <div class="dashboard-actions">
+
+                    
+<div class="report-download-group">
+
+    {% if report_token %}
+
+    <form id="pdfDownloadForm"
+          method="POST"
+          action="{{ url_for('download_report') }}">
+
+        <input type="hidden"
+               name="report_token"
+               value="{{ report_token }}">
+
+        <button type="submit"
+                id="downloadPdfButton"
+                class="primary-button">
+
+            <svg width="17"
+                 height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 aria-hidden="true">
+
+                <path d="M12 3v12
+                         M7 10l5 5 5-5
+                         M5 16v4h14v-4"/>
+
+            </svg>
+
+            <span id="downloadPdfLabel">
+                Download PDF Report
+            </span>
+
+        </button>
+
+    </form>
+
+    <div id="pdfDownloadStatus"
+         class="report-download-status"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    {% else %}
+
+    <p class="report-download-status">
+        PDF download unavailable.
+        You can still print the analysis.
+    </p>
+
+    {% endif %}
+
+</div>
+
+<button type="button"
+                            id="printButton"
+                            class="secondary-button">
+
+                        Export / Print
+
+                    </button>
+
+                    <a href="/"
+                       class="secondary-button">
+
+                        New analysis
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYSIS STATUS -->
+
+            <div class="analysis-status">
+
+                <div class="status-left">
+
+                    <div class="status-indicator"></div>
+
+                    <div>
+
+                        <strong>Analysis completed</strong>
+
+                        <span>
+
+                            {{ summary.processing_time }} seconds
+                            processing time
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                {% if summary.provisional %}
+
+                <span class="tag tag-warning">
+
+                    Provisional insights
+
+                </span>
+
+                {% else %}
+
+                <span class="tag tag-success">
+
+                    Processing successful
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- WARNINGS -->
+
+            {% if warnings %}
+
+            <div class="warnings-container">
+
+                {% for warning in warnings %}
+
+                <div class="alert alert-{{ warning.type }}">
+
+                    <div class="alert-icon">
+
+                        {% if warning.type == 'info' %}
+
+                            i
+
+                        {% else %}
+
+                            !
+
+                        {% endif %}
+
+                    </div>
+
+                    <div>
+
+                        {% if warning.filename %}
+
+                        <strong>{{ warning.filename }}</strong>
+
+                        {% endif %}
+
+                        <p>{{ warning.message }}</p>
+
+                        {% if warning.pages %}
+
+                        <span class="warning-pages">
+
+                            Affected pages:
+
+                            {% if warning.pages | length > 10 %}
+
+                                {{ warning.pages[:10] | join(', ') }}
+
+                                and {{ warning.pages | length - 10 }} more
+
+                            {% else %}
+
+                                {{ warning.pages | join(', ') }}
+
+                            {% endif %}
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- METRIC CARDS -->
+
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+
+                    <span class="metric-label">
+                        Detected papers
+                    </span>
+
+                    <strong class="metric-value"
+                            data-count="{{ summary.detected_papers }}">
+
+                        {{ summary.detected_papers }}
+
+                    </strong>
+
+                    <span class="metric-caption">
+
+                        Across {{ summary.uploaded_documents }}
+                        uploaded document(s)
+
+                    </span>
+
+                    <div class="metric-decoration">▤</div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <span class="metric-label">
+                        Individual questions
+                    </span>
+
+                    <strong class="metric-value"
+                            data-count="{{ summary.individual_questions }}">
+
+                        {{ summary.individual_questions }}
+
+                    </strong>
+
+                    <span class="metric-caption">
+
+                        {{ summary.main_questions }}
+                        main questions
+
+                    </span>
+
+                    <div class="metric-decoration">≡</div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <span class="metric-label">
+                        Syllabus units
+                    </span>
+
+                    <strong class="metric-value"
+                            data-count="{{ summary.total_units }}">
+
+                        {{ summary.total_units }}
+
+                    </strong>
+
+                    <span class="metric-caption">
+
+                        {{ summary.total_topics }} detected topics
+
+                    </span>
+
+                    <div class="metric-decoration">▦</div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <span class="metric-label">
+                        Repeated groups
+                    </span>
+
+                    <strong class="metric-value"
+                            data-count="{{ summary.total_repeated_groups }}">
+
+                        {{ summary.total_repeated_groups }}
+
+                    </strong>
+
+                    <span class="metric-caption">
+
+                        Exact and AI-suggested repeats
+
+                    </span>
+
+                    <div class="metric-decoration">↻</div>
+
+                </article>
+
+            </div>
+
+
+            <!-- COVERAGE -->
+
+            <div class="coverage-grid">
+
+                <article class="panel coverage-card">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <span class="mini-label">
+                                MAPPING INTELLIGENCE
+                            </span>
+
+                            <h3>Question mapping coverage</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="coverage-body">
+
+                        <div class="donut-chart"
+                             data-progress="{{ summary.question_mapping_coverage }}"
+                             style="--progress: {{ summary.question_mapping_coverage }};">
+
+                            <div class="donut-inner">
+
+                                <strong>
+
+                                    {{ summary.question_mapping_coverage }}%
+
+                                </strong>
+
+                                <span>Mapped</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="coverage-details">
+
+                            <div class="legend-row">
+
+                                <span>
+
+                                    <i class="legend-dot green"></i>
+
+                                    Mapped
+
+                                </span>
+
+                                <strong>
+                                    {{ summary.mapped_questions }}
+                                </strong>
+
+                            </div>
+
+                            <div class="legend-row">
+
+                                <span>
+
+                                    <i class="legend-dot amber"></i>
+
+                                    Needs review
+
+                                </span>
+
+                                <strong>
+                                    {{ summary.review_questions }}
+                                </strong>
+
+                            </div>
+
+                            <div class="legend-row">
+
+                                <span>
+
+                                    <i class="legend-dot muted"></i>
+
+                                    Unmapped
+
+                                </span>
+
+                                <strong>
+                                    {{ summary.unmapped_questions }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="panel-note">
+
+                        Percentage of extracted questions assigned
+                        to a syllabus topic by the AI mapping engine.
+                        This is not an accuracy score.
+
+                    </p>
+
+                </article>
+
+
+                <article class="panel coverage-card">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <span class="mini-label">
+                                CURRICULUM INSIGHTS
+                            </span>
+
+                            <h3>Syllabus topic coverage</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="coverage-body">
+
+                        <div class="donut-chart topic-donut"
+                             data-progress="{{ summary.syllabus_topic_coverage }}"
+                             style="--progress: {{ summary.syllabus_topic_coverage }};">
+
+                            <div class="donut-inner">
+
+                                <strong>
+
+                                    {{ summary.syllabus_topic_coverage }}%
+
+                                </strong>
+
+                                <span>Covered</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="coverage-details">
+
+                            <div class="legend-row">
+
+                                <span>
+
+                                    <i class="legend-dot blue"></i>
+
+                                    Covered topics
+
+                                </span>
+
+                                <strong>
+
+                                    {{ mapping.covered_topics_count | default(0) }}
+
+                                </strong>
+
+                            </div>
+
+                            <div class="legend-row">
+
+                                <span>
+
+                                    <i class="legend-dot muted"></i>
+
+                                    Uncovered topics
+
+                                </span>
+
+                                <strong>
+
+                                    {{ mapping.uncovered_topics_count | default(0) }}
+
+                                </strong>
+
+                            </div>
+
+                            <div class="legend-row">
+
+                                <span>Total topics</span>
+
+                                <strong>{{ summary.total_topics }}</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="panel-note">
+
+                        Share of extracted syllabus topics represented
+                        by mapped questions in the uploaded papers.
+                        Uncovered topics may still appear in future exams.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- UNIT DISTRIBUTION -->
+
+            <article class="panel distribution-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <span class="mini-label">
+                            QUESTION DISTRIBUTION
+                        </span>
+
+                        <h3>Unit-wise question frequency</h3>
+
+                        <p>Distribution of AI-mapped questions across syllabus units.</p>
+
+                    </div>
+
+                </div>
+
+                {% set max_questions = mapping.units
+                    | map(attribute='question_count')
+                    | max
+                    | default(1) %}
+
+                <div class="bar-chart">
+
+                    {% for unit in mapping.units %}
+
+                    <div class="chart-row">
+
+                        <span class="chart-label">
+                            Unit {{ unit.number }}
+                        </span>
+
+                        <div class="chart-track">
+
+                            <div class="chart-fill"
+                                 style="--bar-width: {{ (unit.question_count / max_questions * 100) if max_questions else 0 }}%;">
+
+                            </div>
+
+                        </div>
+
+                        <strong class="chart-value">
+                            {{ unit.question_count }}
+                        </strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </article>
+
+
+            <!-- ==================== ANALYSIS TABS ==================== -->
+
+            <div class="analysis-navigation">
+
+                <button type="button"
+                        class="tab-button active"
+                        data-tab="units"
+                        aria-selected="true">
+
+                    Unit analysis
+
+                </button>
+
+                <button type="button"
+                        class="tab-button"
+                        data-tab="repeats"
+                        aria-selected="false">
+
+                    Repeated questions
+
+                    <span>{{ summary.total_repeated_groups }}</span>
+
+                </button>
+
+                <button type="button"
+                        class="tab-button"
+                        data-tab="practice"
+                        aria-selected="false">
+
+                    Practice patterns
+
+                    <span>{{ summary.practice_variation_groups }}</span>
+
+                </button>
+
+                
+<button type="button"
+        class="tab-button"
+        data-tab="priorities"
+        aria-selected="false">
+
+    Preparation Priorities
+
+    <span>
+        {{ preparation_priorities.total_important_questions }}
+    </span>
+
+</button>
+
+<button type="button"
+                        class="tab-button"
+                        data-tab="review"
+                        aria-selected="false">
+
+                    Review
+
+                    <span>{{ validation.total_questions }}</span>
+
+                </button>
+
+                <button type="button"
+                        class="tab-button"
+                        data-tab="documents"
+                        aria-selected="false">
+
+                    Documents
+
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-toolbar">
+
+                <div class="search-wrapper">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <circle cx="11" cy="11" r="7"/>
+
+                        <path d="m16 16 5 5"/>
+
+                    </svg>
+
+                    <input type="search"
+                           id="resultSearch"
+                           placeholder="Search questions, topics or documents..."
+                           aria-label="Search analysis results">
+
+                </div>
+
+                <span id="searchStatus"
+                      class="search-status"
+                      aria-live="polite">
+
+                </span>
+
+            </div>
+
+
+            <!-- ==================== UNIT ANALYSIS TAB ==================== -->
+
+            <section class="tab-panel active"
+                     id="tab-units">
+
+                <div class="content-heading">
+
+                    <h3>Unit-wise syllabus analysis</h3>
+
+                    <p>
+
+                        Explore syllabus topics and AI-suggested
+                        question mappings.
+
+                    </p>
+
+                </div>
+
+                <div class="units-container">
+
+                    {% for unit in mapping.units %}
+
+                    <details class="unit-card searchable"
+                             {% if loop.first %}open{% endif %}>
+
+                        <summary class="unit-header">
+
+                            <div class="unit-number">
+
+                                {{ '%02d' | format(unit.number | int) }}
+
+                            </div>
+
+                            <div class="unit-heading-text">
+
+                                <h3>Unit {{ unit.number }}</h3>
+
+                                {% if unit.title %}
+
+                                <p>{{ unit.title }}</p>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="unit-header-stats">
+
+                                <span class="tag">
+
+                                    {{ unit.question_count }}
+                                    questions
+
+                                </span>
+
+                                <span class="unit-coverage">
+
+                                    {{ unit.topic_coverage | default(0) }}%
+                                    coverage
+
+                                </span>
+
+                            </div>
+
+                            <span class="chevron">⌄</span>
+
+                        </summary>
+
+                        <div class="unit-content">
+
+                            <div class="unit-progress-track">
+
+                                <div class="unit-progress-fill"
+                                     style="width: {{ unit.topic_coverage | default(0) }}%;">
+
+                                </div>
+
+                            </div>
+
+                            <h4>Syllabus topics</h4>
+
+                            <div class="topic-tags">
+
+                                {% for topic in unit.topics %}
+
+                                <span class="topic-tag">
+
+                                    {{ topic }}
+
+                                </span>
+
+                                {% endfor %}
+
+                            </div>
+
+                            {% if unit.uncovered_topics %}
+
+                            <details class="nested-details">
+
+                                <summary>
+
+                                    Topics not represented in uploaded papers
+
+                                    ({{ unit.uncovered_topics | length }})
+
+                                </summary>
+
+                                <div class="topic-tags">
+
+                                    {% for topic in unit.uncovered_topics %}
+
+                                    <span class="topic-tag uncovered-topic">
+
+                                        {{ topic }}
+
+                                    </span>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </details>
+
+                            {% endif %}
+
+                            <h4>Mapped questions</h4>
+
+                            <div class="question-list">
+
+                                {% for question in unit.questions %}
+
+                                <article class="question-card">
+
+                                    <div class="question-meta">
+
+                                        <span class="question-index">
+
+                                            Q{{ loop.index }}
+
+                                        </span>
+
+                                        {% set confidence = question.confidence
+                                            | default('suggested')
+                                            | lower %}
+
+                                        <span class="confidence-tag confidence-{{ confidence }}">
+
+                                            {{ confidence | replace('_', ' ') | title }}
+                                            confidence
+
+                                        </span>
+
+                                    </div>
+
+                                    <p class="question-text">
+
+                                        {{ question.question
+                                            | default(question) }}
+
+                                    </p>
+
+                                    {% if question.matched_topic %}
+
+                                    <div class="matched-topic">
+
+                                        <span>Suggested topic</span>
+
+                                        <strong>
+
+                                            {{ question.matched_topic }}
+
+                                        </strong>
+
+                                    </div>
+
+                                    {% endif %}
+
+                                    {% if question.alternative_matches %}
+
+                                    <details class="nested-details alternatives">
+
+                                        <summary>
+                                            Alternative matches
+                                        </summary>
+
+                                        {% for alternative in question.alternative_matches %}
+
+                                        <div class="alternative-row">
+
+                                            <span>
+                                                {{ alternative.topic }}
+                                            </span>
+
+                                            <span>
+                                                Unit {{ alternative.unit }}
+                                            </span>
+
+                                        </div>
+
+                                        {% endfor %}
+
+                                    </details>
+
+                                    {% endif %}
+
+                                </article>
+
+                                {% else %}
+
+                                <div class="empty-state compact">
+
+                                    No questions were mapped to this unit.
+
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================== REPEATED QUESTIONS TAB ==================== -->
+
+            <section class="tab-panel"
+                     id="tab-repeats"
+                     hidden>
+
+                <div class="content-heading">
+
+                    <h3>Repeated question intelligence</h3>
+
+                    <p>
+
+                        Discover identical questions and possible
+                        semantic repetitions across distinct papers.
+
+                    </p>
+
+                </div>
+
+                <div class="repeat-summary-grid">
+
+                    <div class="mini-metric">
+
+                        <strong>
+                            {{ summary.exact_repeat_groups }}
+                        </strong>
+
+                        <span>Exact repeated groups</span>
+
+                    </div>
+
+                    <div class="mini-metric">
+
+                        <strong>
+                            {{ summary.semantic_repeat_groups }}
+                        </strong>
+
+                        <span>AI-suggested repeat groups</span>
+
+                    </div>
+
+                </div>
+
+                {% for group in repeat_analysis.repeated_groups %}
+
+                <article class="repeat-card searchable">
+
+                    <div class="repeat-header">
+
+                        {% if group.category == 'exact' %}
+
+                        <span class="tag tag-success">
+                            Exact repeat
+                        </span>
+
+                        {% else %}
+
+                        <span class="tag tag-accent">
+                            AI-suggested repeat
+                        </span>
+
+                        {% endif %}
+
+                        <span class="frequency-tag">
+
+                            {{ group.frequency }} papers
+
+                        </span>
+
+                    </div>
+
+                    <h3>{{ group.question }}</h3>
+
+                    <div class="similarity-row">
+
+                        <span>Similarity indicator</span>
+
+                        <strong>{{ group.similarity }}%</strong>
+
+                    </div>
+
+                    <div class="similarity-track">
+
+                        <div class="similarity-fill"
+                             style="width: {{ group.similarity }}%;">
+
+                        </div>
+
+                    </div>
+
+                    <details class="nested-details">
+
+                        <summary>
+
+                            View all {{ group.frequency }} occurrences
+
+                        </summary>
+
+                        {% for occurrence in group.occurrences %}
+
+                        <div class="occurrence-card">
+
+                            <span class="occurrence-paper">
+
+                                {{ occurrence.paper }}
+
+                            </span>
+
+                            <p>{{ occurrence.question }}</p>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </details>
+
+                </article>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">↻</div>
+
+                    <h3>No repeated groups detected</h3>
+
+                    <p>
+
+                        Upload additional distinct question papers
+                        to discover recurring questions.
+
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+
+            <!-- ==================== PRACTICE PATTERNS TAB ==================== -->
+
+            <section class="tab-panel"
+                     id="tab-practice"
+                     hidden>
+
+                <div class="content-heading">
+
+                    <h3>Recurring practice patterns</h3>
+
+                    <p>
+
+                        Similar problem-solving approaches with different
+                        inputs, values or exercises. These are not
+                        counted as exact repeated questions.
+
+                    </p>
+
+                </div>
+
+                {% for group in repeat_analysis.practice_groups %}
+
+                <article class="repeat-card searchable">
+
+                    <div class="repeat-header">
+
+                        <span class="tag tag-warning">
+                            Practice variation
+                        </span>
+
+                        <span class="frequency-tag">
+
+                            {{ group.frequency }} papers
+
+                        </span>
+
+                    </div>
+
+                    <h3>{{ group.question }}</h3>
+
+                    <p class="panel-note">
+
+                        Similar exercise pattern detected.
+                        Review each variation independently.
+
+                    </p>
+
+                    <details class="nested-details">
+
+                        <summary>
+
+                            Explore {{ group.frequency }} variations
+
+                        </summary>
+
+                        {% for occurrence in group.occurrences %}
+
+                        <div class="occurrence-card">
+
+                            <span class="occurrence-paper">
+
+                                {{ occurrence.paper }}
+
+                            </span>
+
+                            <p>{{ occurrence.question }}</p>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </details>
+
+                </article>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">◇</div>
+
+                    <h3>No recurring practice patterns detected</h3>
+
+                    <p>
+
+                        More question papers may reveal
+                        useful exercise variations.
+
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+
+            <!-- ==================== REVIEW TAB ==================== -->
+
+            
+<section class="tab-panel"
+         id="tab-priorities"
+         hidden>
+
+    <div class="content-heading">
+
+        <h3>Exam Preparation Priorities</h3>
+
+        <p>
+            Evidence-based important questions
+            and frequently tested syllabus topics.
+        </p>
+
+    </div>
+
+    <div class="priority-overview">
+
+        <div>
+
+            <strong>
+                {{ preparation_priorities.total_important_topics }}
+            </strong>
+
+            <span>Identified topics</span>
+
+        </div>
+
+        <div>
+
+            <strong>
+                {{ preparation_priorities.total_important_questions }}
+            </strong>
+
+            <span>Preparation questions</span>
+
+        </div>
+
+    </div>
+
+    <p class="priority-disclaimer">
+
+        {{ preparation_priorities.disclaimer }}
+
+    </p>
+
+    {% for unit in preparation_priorities.units %}
+
+    <article class="repeat-card searchable priority-unit">
+
+        <div class="priority-unit-heading">
+
+            <span class="priority-unit-label">
+
+                UNIT {{ unit.number }}
+
+            </span>
+
+            <h3>
+
+                {{ unit.title or
+                   ('Unit ' ~ unit.number) }}
+
+            </h3>
+
+        </div>
+
+        <h4>Important Topics</h4>
+
+        {% if unit.important_topics %}
+
+        <div class="priority-topic-list">
+
+            {% for topic in unit.important_topics %}
+
+            <div class="priority-topic">
+
+                <div>
+
+                    <strong>{{ topic.topic }}</strong>
+
+                    <small>{{ topic.priority }}</small>
+
+                </div>
+
+                <span class="priority-count">
+
+                    {{ topic.question_count }}
+
+                    mapped question{% if topic.question_count != 1 %}s{% endif %}
+
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="priority-meta">
+
+            Insufficient mapped questions
+            to identify topic priorities.
+
+        </p>
+
+        {% endif %}
+
+
+        <h4>Important Questions</h4>
+
+        {% for question in unit.important_questions %}
+
+        <div class="priority-question">
+
+            <span class="priority-badge
+                         priority-level-{{ question.weight }}">
+
+                {{ question.priority }}
+
+            </span>
+
+            <p>
+
+                {{ loop.index }}. {{ question.question }}
+
+            </p>
+
+            {% if question.topic %}
+
+            <div class="priority-meta">
+
+                Suggested topic:
+                {{ question.topic }}
+
+            </div>
+
+            {% endif %}
+
+            <div class="priority-meta">
+
+                {% if question.frequency >= 2 %}
+
+                    Group frequency:
+                    {{ question.frequency }} papers
+
+                {% else %}
+
+                    Questions mapped to this topic:
+                    {{ question.topic_question_count }}
+
+                {% endif %}
+
+                {% if question.confidence %}
+
+                    &middot; Mapping confidence:
+                    {{ question.confidence }}
+
+                {% endif %}
+
+            </div>
+
+            {% if question.papers %}
+
+            <div class="priority-meta">
+
+                Papers: {{ question.papers | join(', ') }}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <p class="priority-meta">
+
+            No preparation questions identified.
+
+        </p>
+
+        {% endfor %}
+
+
+        {% if unit.uncovered_topics %}
+
+        <div class="priority-additional">
+
+            <h4>Additional Topics to Prepare</h4>
+
+            <p class="priority-meta">
+
+                These topics were not identified
+                in the analyzed papers.
+                Do not exclude them from preparation.
+
+            </p>
+
+            <ul>
+
+                {% for topic in unit.uncovered_topics %}
+
+                <li>{{ topic }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+    </article>
+
+    {% else %}
+
+    <p class="priority-meta">
+
+        No syllabus units available.
+
+    </p>
+
+    {% endfor %}
+
+</section>
+
+<section class="tab-panel"
+                     id="tab-review"
+                     hidden>
+
+                <div class="content-heading">
+
+                    <h3>Questions requiring verification</h3>
+
+                    <p>
+
+                        Supplementary AI verification of uncertain
+                        or unmapped questions. Weak matches do not
+                        establish that a topic is absent from the syllabus.
+
+                    </p>
+
+                </div>
+
+                <div class="review-notice">
+
+                    {{ validation.total_questions }}
+
+                    distinct question(s) checked through
+                    supplementary syllabus verification.
+
+                </div>
+
+                {% for item in validation.results %}
+
+                <article class="review-card searchable">
+
+                    <div class="review-header">
+
+                        {% if item.status == 'matched' %}
+
+                        <span class="tag tag-accent">
+
+                            Match suggested
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="tag tag-warning">
+
+                            {{ item.display_status | default('Needs review') }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <h3>{{ item.question }}</h3>
+
+                    <p class="review-reason">
+
+                        {{ item.reason }}
+
+                    </p>
+
+                    {% if item.best_match
+                          and item.best_match.possible_match %}
+
+                    <div class="matched-topic">
+
+                        <span>Possible syllabus match</span>
+
+                        <strong>
+
+                            {{ item.best_match.topic }}
+
+                            · Unit {{ item.best_match.unit }}
+
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+                    <div class="verification-meta">
+
+                        <span>
+
+                            {{ item.checked_topics | default(0) }}
+                            topics checked
+
+                        </span>
+
+                        {% if item.cross_encoder_verified %}
+
+                        <span>Cross-encoder checked</span>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">✓</div>
+
+                    <h3>No additional mapping review items</h3>
+
+                    <p>
+
+                        The supplementary verification engine
+                        has no pending items for this analysis.
+
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </section>
+
+
+            <!-- ==================== DOCUMENTS TAB ==================== -->
+
+            <section class="tab-panel"
+                     id="tab-documents"
+                     hidden>
+
+                <div class="content-heading">
+
+                    <h3>Processed documents</h3>
+
+                    <p>
+
+                        Extraction statistics, detected sets
+                        and examination metadata.
+
+                    </p>
+
+                </div>
+
+                <article class="document-card searchable">
+
+                    <div class="document-header">
+
+                        <div class="document-icon">PDF</div>
+
+                        <div>
+
+                            <span class="mini-label">
+                                SYLLABUS DOCUMENT
+                            </span>
+
+                            <h3>{{ syllabus_name }}</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="document-stats">
+
+                        <div>
+
+                            <strong>{{ syllabus_pages }}</strong>
+
+                            <span>Pages</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>{{ summary.total_units }}</strong>
+
+                            <span>Selected units</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>{{ syllabus_extraction.ocr_pages }}</strong>
+
+                            <span>Full OCR pages</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>{{ syllabus_extraction.region_ocr_pages }}</strong>
+
+                            <span>Region OCR pages</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% for document in results %}
+
+                <article class="document-card searchable">
+
+                    <div class="document-header">
+
+                        <div class="document-icon">PDF</div>
+
+                        <div>
+
+                            <span class="mini-label">
+                                QUESTION PAPER DOCUMENT
+                            </span>
+
+                            <h3>{{ document.filename }}</h3>
+
+                        </div>
+
+                        {% if document.extraction.cache_hit %}
+
+                        <span class="tag tag-success">
+                            Cached extraction
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="document-stats">
+
+                        <div>
+
+                            <strong>{{ document.pages }}</strong>
+
+                            <span>Pages</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>{{ document.paper_count }}</strong>
+
+                            <span>Detected papers</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>{{ document.main_question_count }}</strong>
+
+                            <span>Main questions</span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>{{ document.individual_question_count }}</strong>
+
+                            <span>Individual questions</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="extraction-details">
+
+                        <span>
+
+                            {{ document.extraction.ocr_pages }}
+                            full OCR
+
+                        </span>
+
+                        <span>
+
+                            {{ document.extraction.header_ocr_pages }}
+                            header OCR
+
+                        </span>
+
+                        <span>
+
+                            {{ document.extraction.region_ocr_pages }}
+                            region OCR
+
+                        </span>
+
+                        <span>
+
+                            {{ document.extraction.failed_pages }}
+                            failed pages
+
+                        </span>
+
+                    </div>
+
+                    <details class="nested-details">
+
+                        <summary>Detected question papers and sets</summary>
+
+                        <div class="table-wrapper">
+
+                            <table class="data-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Paper</th>
+
+                                        <th>SET</th>
+
+                                        <th>Examination</th>
+
+                                        <th>Pages</th>
+
+                                        <th>Questions</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for paper in document.papers %}
+
+                                    <tr>
+
+                                        <td>
+                                            {{ paper.paper_number }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if paper.set_number %}
+
+                                                SET {{ paper.set_number }}
+
+                                            {% else %}
+
+                                                Not detected
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ paper.exam_date
+                                               or paper.exam_session
+                                               or 'Not detected' }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ paper.start_page }}
+                                            – {{ paper.end_page }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ paper.individual_question_count }}
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </details>
+
+                </article>
+
+                {% endfor %}
+
+                {% if summary.exam_years %}
+
+                <div class="panel years-panel">
+
+                    <h3>Detected examination years</h3>
+
+                    <div class="topic-tags">
+
+                        {% for year in summary.exam_years %}
+
+                        <span class="topic-tag">{{ year }}</span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- RESULTS DISCLAIMER -->
+
+            <div class="analysis-disclaimer">
+
+                <strong>Use insights responsibly.</strong>
+
+                ExamScope provides AI-assisted academic analysis,
+                not guaranteed examination predictions.
+                Verify uncertain mappings and OCR content against
+                your official syllabus and original question papers.
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- ==================== ABOUT ==================== -->
+
+        <section id="about"
+                 class="about-section reveal">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-kicker">
+
+                        {% if summary %}
+                            03
+                        {% else %}
+                            02
+                        {% endif %}
+
+                        / INTELLIGENCE
+
+                    </span>
+
+                    <h2>Built for smarter preparation.</h2>
+
+                    <p>
+
+                        Document processing and semantic AI
+                        in one streamlined academic workspace.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">01</div>
+
+                    <h3>Intelligent extraction</h3>
+
+                    <p>
+
+                        Adaptive PDF processing with selective OCR,
+                        orientation correction, and embedded
+                        image text extraction.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">02</div>
+
+                    <h3>Semantic mapping</h3>
+
+                    <p>
+
+                        AI-assisted question-to-topic mapping
+                        using sentence embeddings and
+                        adaptive cross-encoder reranking.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">03</div>
+
+                    <h3>Question intelligence</h3>
+
+                    <p>
+
+                        Exact repeats, semantic similarities
+                        and recurring practice patterns
+                        across distinct examination papers.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">04</div>
+
+                    <h3>Coverage analytics</h3>
+
+                    <p>
+
+                        Separate question mapping and syllabus
+                        topic coverage indicators for
+                        more informed academic preparation.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================== LOADING OVERLAY ==================== -->
+
+    <div id="loadingOverlay"
+         class="loading-overlay"
+         role="status"
+         aria-live="polite"
+         hidden>
+
+        <div class="loading-card">
+
+            <div class="loading-orbit">
+
+                <div class="orbit-ring"></div>
+
+                <div class="orbit-ring second-ring"></div>
+
+                <div class="orbit-core">E</div>
+
+            </div>
+
+            <span class="mini-label">
+                EXAMSCOPE INTELLIGENCE
+            </span>
+
+            <h2>Analyzing your documents</h2>
+
+            <p id="loadingMessage">
+
+                Processing academic documents.
+                Scanned PDFs may require additional time.
+
+            </p>
+
+            <div class="loading-progress">
+
+                <div class="loading-progress-bar"></div>
+
+            </div>
+
+            <div class="loading-elapsed">
+
+                <span id="elapsedTime">0 seconds elapsed</span>
+
+            </div>
+
+            <p class="loading-note">
+
+                Please keep this page open
+                until your analysis is complete.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================== TOAST ==================== -->
+
+    <div id="toastContainer"
+         class="toast-container"
+         aria-live="polite">
+
+    </div>
+
+
+    <!-- ==================== BACK TO TOP ==================== -->
+
+    <button type="button"
+            id="backToTop"
+            class="back-to-top"
+            aria-label="Back to top"
+            hidden>
+
+        ↑
+
+    </button>
+
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <span class="footer-brand">
+
+                    ExamScope<span>.</span>
+
+                </span>
+
+                <p>
+                    Intelligent insights. Better preparation.
+                </p>
+
+            </div>
+
+            <div class="footer-center">
+
+                <span>
+                    AI-Powered Academic Analysis Platform
+                </span>
+
+                <span>
+                    Designed for students across disciplines
+                </span>
+
+            </div>
+
+            <a href="#workspace"
+               class="footer-link">
+
+                Workspace ↑
+
+            </a>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 ExamScope.
+            Intelligence for every learner.
+
+        </div>
+
+    </footer>
+
+
+        <dialog id="featureDialog"
+                class="feature-dialog"
+                aria-labelledby="featureDialogTitle">
+
+            <div class="feature-dialog-inner">
+
+                <button type="button"
+                        class="dialog-close"
+                        id="closeFeatureDialog"
+                        aria-label="Close">
+                    &times;
+                </button>
+
+                <div class="dialog-symbol">
+                    &#10022;
+                </div>
+
+                <span class="mini-label">
+                    EXAMSCOPE INTELLIGENCE
+                </span>
+
+                <h2 id="featureDialogTitle"></h2>
+
+                <p id="featureDialogDescription"></p>
+
+                <div class="dialog-benefits"
+                     id="featureDialogBenefits">
+                </div>
+
+                <button type="button"
+                        class="primary-button"
+                        id="featureDialogDone">
+                    Got it
+                </button>
+
+            </div>
+
+        </dialog>
+        </body>
+        
+
+</html>

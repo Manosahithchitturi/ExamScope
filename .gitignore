@@ -1,0 +1,48 @@
+﻿# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Uploaded documents and generated reports
+uploads/
+reports/
+*.pdf
+
+# Backup files
+*.bak
+*.backup
+*.tmp
+
+# AI model caches
+.cache/
+models/
+huggingface/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs and testing cache
+*.log
+.pytest_cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
