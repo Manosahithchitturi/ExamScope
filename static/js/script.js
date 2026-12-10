@@ -5008,6 +5008,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", async event => {
 
+        // iOS native PDF download compatibility
+        const isIOS =
+            /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (
+                navigator.platform === "MacIntel" &&
+                navigator.maxTouchPoints > 1
+            );
+
+        if (isIOS) {
+            status.textContent =
+                "If the PDF opens in Safari, use Share > Save to Files.";
+
+            form.target = "_blank";
+            return;
+        }
+
         event.preventDefault();
 
         if (downloading) return;
